@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klar Gedacht Daily · Ein Gedanke am Tag</title>
+<meta name="description" content="Jeden Tag ein klarer Gedanke. Ruhig, ehrlich, ohne Ratschläge. Jetzt als Testperson für die Android-App melden.">
+<meta name="theme-color" content="#1f1f1f">
+<meta property="og:title" content="Klar Gedacht Daily">
+<meta property="og:description" content="Jeden Tag ein klarer Gedanke. Ruhig, ehrlich, ohne Ratschläge.">
+<meta property="og:image" content="assets/vorschau.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Lora";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/lora-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Lora";font-weight:500;font-style:normal;font-display:swap;src:url("assets/fonts/lora-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Roboto";font-weight:400;font-style:normal;font-display:swap;src:url("assets/fonts/roboto-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Roboto";font-weight:500;font-style:normal;font-display:swap;src:url("assets/fonts/roboto-latin-500-normal.woff2") format("woff2")}
+
+:root{
+  --grund:#1f1f1f;
+  --karte:#292824;
+  --karte-aktiv:#343027;
+  --linie:rgba(183,154,107,.35);
+  --gold:#b79a6b;
+  --gold-hell:#d4b47a;
+  --text:#f3efe6;
+  --leise:#cfc7b8;
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  --sans:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--grund);color:var(--text);font-family:var(--sans);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--gold-hell)}
+a:hover{color:var(--text)}
+a:focus-visible,.knopf:focus-visible{outline:2px solid var(--gold-hell);outline-offset:3px}
+.rahmen{max-width:1080px;margin:0 auto;padding:0 1.5rem}
+.sprungmarke{position:absolute;left:-999px}
+.sprungmarke:focus{left:1rem;top:1rem;background:var(--karte);padding:.5rem 1rem;z-index:10}
+
+/* Kopf */
+.kopf{border-bottom:1px solid rgba(255,255,255,.06)}
+.kopf .rahmen{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;padding-bottom:1rem}
+.marke{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--text)}
+.marke img{width:40px;height:40px;border-radius:50%;border:1px solid var(--gold)}
+.marke span{font-weight:500;letter-spacing:.28em;font-size:.85rem;text-transform:uppercase}
+.kopf nav a{font-size:.95rem;text-decoration:none;color:var(--leise)}
+.kopf nav a:hover{color:var(--text)}
+
+/* Bühne */
+.buehne .rahmen{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center;padding-top:4.5rem;padding-bottom:5rem}
+.oberzeile{display:block;color:var(--gold);font-size:.8rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;margin-bottom:1rem}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.2;margin:0}
+h1{font-size:clamp(2.4rem,5.2vw,3.6rem)}
+h1 em{font-style:normal;color:var(--gold-hell)}
+.goldlinie{width:68px;height:2px;background:var(--gold);border:0;margin:1.75rem 0}
+.einleitung{color:var(--leise);font-size:1.15rem;max-width:34rem;margin:0 0 2rem}
+.knoepfe{display:flex;flex-wrap:wrap;gap:.85rem}
+.knopf{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.5rem;border-radius:999px;font-weight:500;font-size:1rem;text-decoration:none;transition:background .15s}
+.knopf-gold{background:var(--gold-hell);color:#1f1f1f}
+.knopf-gold:hover{background:#e0c48f;color:#1f1f1f}
+.knopf-rand{border:1px solid var(--linie);color:var(--text)}
+.knopf-rand:hover{background:var(--karte);color:var(--text)}
+.hinweiszeile{color:var(--leise);font-size:.9rem;margin-top:1rem}
+
+/* Handy */
+.handy{justify-self:center;width:min(100%,320px);aspect-ratio:9/18.5;border-radius:40px;border:10px solid #0d0d0d;background:var(--grund);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);padding:1.6rem 1.1rem 1rem;display:flex;flex-direction:column;text-align:center}
+.handy-titel{font-weight:500;letter-spacing:.3em;font-size:.85rem}
+.handy-linie{width:44px;height:2px;background:var(--gold);margin:.6rem auto}
+.handy-unter{font-size:.55rem;letter-spacing:.25em;color:var(--leise);text-transform:uppercase}
+.handy-moment{margin-top:1.6rem;color:var(--gold);font-size:.62rem;letter-spacing:.22em;font-weight:500;text-transform:uppercase}
+.handy-datum{font-size:.72rem;color:var(--leise);margin-top:.2rem}
+.handy-karte{margin-top:1.4rem;background:var(--karte);border:1px solid var(--linie);border-radius:16px;padding:1.3rem 1rem}
+.handy-thema{color:var(--gold);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase}
+.handy-text{font-family:var(--serif);font-size:1.15rem;line-height:1.35;margin:.7rem 0 .5rem}
+.handy-begleit{font-size:.72rem;color:var(--leise);margin:0}
+.handy-herz{width:38px;height:38px;border-radius:50%;background:var(--gold-hell);margin:1rem auto 0;display:grid;place-items:center}
+.handy-leiste{margin-top:auto;border-top:1px solid rgba(255,255,255,.08);padding-top:.6rem;display:flex;justify-content:space-around;font-size:.55rem;color:var(--leise)}
+.handy-leiste span:first-child{color:var(--gold-hell)}
+
+/* Abschnitte */
+.abschnitt{padding:4.5rem 0;border-top:1px solid rgba(255,255,255,.06)}
+.abschnitt h2{font-size:clamp(1.8rem,3.6vw,2.4rem);margin-bottom:.75rem}
+.abschnitt .einleitung{margin-bottom:2.5rem}
+.raster{display:grid;gap:1.25rem}
+.raster-3{grid-template-columns:repeat(3,1fr)}
+.raster-2{grid-template-columns:repeat(2,1fr)}
+.karte{background:var(--karte);border:1px solid var(--linie);border-radius:1.1rem;padding:1.6rem}
+.karte h3{font-size:1.3rem;margin-bottom:.5rem}
+.karte p{margin:0;color:var(--leise)}
+.zitat .thema{color:var(--gold);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase}
+.zitat blockquote{margin:.8rem 0 .6rem;font-family:var(--serif);font-size:1.3rem;line-height:1.4;color:var(--text)}
+.zitat p{font-size:.95rem}
+.symbol{width:36px;height:36px;color:var(--gold);margin-bottom:.9rem}
+
+.liste-ohne{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem 2rem}
+.liste-ohne li{display:flex;gap:.8rem;align-items:flex-start;color:var(--leise)}
+.liste-ohne li::before{content:"";flex:0 0 auto;width:14px;height:2px;background:var(--gold);margin-top:.8em}
+.liste-ohne strong{color:var(--text);font-weight:500}
+
+/* Testpersonen */
+.test{background:linear-gradient(180deg,#242320,var(--grund))}
+.schritte{counter-reset:s;list-style:none;margin:0 0 2.5rem;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.schritte li{counter-increment:s;background:var(--karte);border:1px solid var(--linie);border-radius:1.1rem;padding:1.4rem}
+.schritte li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--gold-hell);font-family:var(--serif);margin-bottom:.8rem}
+.schritte h3{font-size:1.15rem;margin-bottom:.4rem}
+.schritte p{margin:0;color:var(--leise);font-size:.95rem}
+.danke{display:grid;grid-template-columns:auto 1fr auto;gap:1.5rem;align-items:center;border-color:var(--gold)}
+.danke .symbol{margin:0;width:44px;height:44px}
+.danke h3{margin-bottom:.3rem}
+.plaetze{font-size:.85rem;color:var(--gold-hell);letter-spacing:.08em}
+
+/* Fragen */
+details{background:var(--karte);border:1px solid var(--linie);border-radius:1rem;padding:0 1.4rem;margin-bottom:.8rem}
+summary{cursor:pointer;padding:1.1rem 0;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 1.2rem;color:var(--leise)}
+
+/* Fuß */
+.fuss{border-top:1px solid rgba(255,255,255,.06);padding:2.5rem 0 3rem;color:var(--leise);font-size:.9rem}
+.fuss .rahmen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.fuss nav{display:flex;flex-wrap:wrap;gap:1.5rem}
+.fuss a{color:var(--leise)}
+.fuss a:hover{color:var(--text)}
+
+@media (max-width:900px){
+  .buehne .rahmen{grid-template-columns:1fr;padding-top:3rem;gap:3rem}
+  .raster-3{grid-template-columns:1fr}
+  .schritte{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .raster-2,.liste-ohne,.schritte{grid-template-columns:1fr}
+  .danke{grid-template-columns:1fr;text-align:left}
+  .kopf nav{display:none}
+  .knopf{width:100%}
+  .abschnitt{padding:3.5rem 0}
+}
+</style>
+</head>
+<body>
+<a class="sprungmarke" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="rahmen">
+    <a class="marke" href="#">
+      <img src="assets/logo.png" alt="" width="40" height="40">
+      <span>Klar Gedacht Daily</span>
+    </a>
+    <nav aria-label="Seitennavigation">
+      <a href="#testen">Testperson werden</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+
+  <section class="buehne">
+    <div class="rahmen">
+      <div>
+        <span class="oberzeile">Android-App · Testphase</span>
+        <h1>Ein Gedanke am Tag.<br><em>Ein Moment für dich.</em></h1>
+        <hr class="goldlinie">
+        <p class="einleitung">Jeden Morgen ein kurzer, klarer Satz über Alltag, Beziehungen und Entscheidungen. Ruhig, ehrlich, ohne Ratschläge. Lesen, kurz innehalten, weitermachen.</p>
+        <div class="knoepfe">
+          <a class="knopf knopf-gold" href="mailto:office@kraftschmied.at?subject=Testperson%20Klar%20Gedacht%20Daily&amp;body=Hallo%2C%0A%0Aich%20m%C3%B6chte%20Klar%20Gedacht%20Daily%20testen.%0A%0AGmail-Adresse%20meines%20Google-Play-Kontos%3A%0A%0AMein%20Handy%20%28Modell%29%3A%0A%0AIch%20wei%C3%9F%2C%20dass%20ich%20daf%C3%BCr%2014%20Tage%20dabei%20bleiben%20soll.%0A">Als Testperson melden</a>
+          <a class="knopf knopf-rand" href="#testen">Was dich erwartet</a>
+        </div>
+        <p class="hinweiszeile">Für Testpersonen kostenlos · nur Android · höchstens 30 Plätze</p>
+      </div>
+
+      <div class="handy" role="img" aria-label="Ansicht der App: Tagesgedanke vom 1. Dezember zum Thema Selbstreflexion">
+        <div class="handy-titel">KLAR GEDACHT</div>
+        <div class="handy-linie"></div>
+        <div class="handy-unter">Ein Gedanke am Tag</div>
+        <div class="handy-moment">Dein Moment für dich</div>
+        <div class="handy-datum">Dienstag, 1. Dezember 2026</div>
+        <div class="handy-karte">
+          <div class="handy-thema">Selbstreflexion</div>
+          <p class="handy-text">Du regst dich abends über Kleinigkeiten auf, weil der Tag schwer war.</p>
+          <p class="handy-begleit">Der eigentliche Ärger war schon vorbei.</p>
+        </div>
+        <div class="handy-herz" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+        </div>
+        <div class="handy-leiste" aria-hidden="true"><span>Heute</span><span>Archiv</span><span>Favoriten</span><span>Profil</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="klang">
+    <div class="rahmen">
+      <span class="oberzeile">Aus der App</span>
+      <h2 id="klang">So klingt ein Klartext.</h2>
+      <p class="einleitung">Kurze Sätze über Situationen, die man kennt. Keine Lebensweisheiten, keine Aufforderungen. Drei Beispiele aus dem Dezember:</p>
+      <div class="raster raster-3">
+        <article class="karte zitat">
+          <span class="thema">Beziehungen</span>
+          <blockquote>Ich erwarte, dass er meine Stille nach der Arbeit als Bitte liest.</blockquote>
+          <p>Dabei habe ich nie gesagt, dass ich Ruhe brauche.</p>
+        </article>
+        <article class="karte zitat">
+          <span class="thema">Entscheidungen</span>
+          <blockquote>Aufgeschobene Entscheidungen fühlen sich leichter an, als sie sind.</blockquote>
+          <p>Die Unsicherheit bleibt, bis man sich festlegt.</p>
+        </article>
+        <article class="karte zitat">
+          <span class="thema">Grenzen</span>
+          <blockquote>Man leiht Geld und traut sich nicht, nach dem Geld zu fragen.</blockquote>
+          <p>Man wartet, bis der andere sich erinnert.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="funktionen">
+    <div class="rahmen">
+      <span class="oberzeile">Was die App kann</span>
+      <h2 id="funktionen">Wenig, und das sorgfältig.</h2>
+      <p class="einleitung">Die App macht genau so viel, wie ein ruhiger Moment am Tag braucht.</p>
+      <div class="raster raster-2">
+        <div class="karte">
+          <svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 7V4M5.6 10.6 3.8 8.8M18.4 10.6l1.8-1.8"/></svg>
+          <h3>Ein Gedanke pro Tag</h3>
+          <p>Jeden Tag ein neuer Klartext zu einem Thema: Alltag, Selbstreflexion, Beziehungen, Entscheidungen, Grenzen oder persönliche Entwicklung.</p>
+        </div>
+        <div class="karte">
+          <svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>
+          <h3>Erinnerung zu deiner Zeit</h3>
+          <p>Du wählst die Uhrzeit. Eine leise Erinnerung am Tag, mehr nicht. Ausschalten geht jederzeit.</p>
+        </div>
+        <div class="karte">
+          <svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          <h3>Favoriten</h3>
+          <p>Gedanken, die hängen bleiben, speicherst du mit einem Tipp.</p>
+        </div>
+        <div class="karte">
+          <svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 4v5h6V4M8 14h8M8 17h5"/></svg>
+          <h3>Archiv mit Suche</h3>
+          <p>Alle bisherigen Gedanken zum Nachlesen, nach Datum geordnet und durchsuchbar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="bewusst">
+    <div class="rahmen">
+      <span class="oberzeile">Bewusst weggelassen</span>
+      <h2 id="bewusst">Was die App nicht macht.</h2>
+      <p class="einleitung">Vieles, was andere Apps laut macht, fehlt hier mit Absicht.</p>
+      <ul class="liste-ohne">
+        <li><span><strong>Keine Werbung.</strong> Weder in der App noch in den Benachrichtigungen.</span></li>
+        <li><span><strong>Kein endloser Feed.</strong> Ein Gedanke pro Tag, dann ist Schluss.</span></li>
+        <li><span><strong>Keine Motivationssprüche.</strong> Kein Pathos, keine Erfolgsversprechen.</span></li>
+        <li><span><strong>Keine Ratschläge.</strong> Die Texte beschreiben, sie belehren nicht.</span></li>
+        <li><span><strong>Keine Punkte und Serien.</strong> Niemand zählt, ob du jeden Tag da warst.</span></li>
+        <li><span><strong>Kein Konto.</strong> Keine Anmeldung, kein Profil auf einem Server.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="abschnitt test" id="testen" aria-labelledby="testen-titel">
+    <div class="rahmen">
+      <span class="oberzeile">Testphase</span>
+      <h2 id="testen-titel">Was dich als Testperson erwartet.</h2>
+      <p class="einleitung">Bevor die App öffentlich im Google Play Store erscheint, testen wir sie mit einer kleinen Gruppe. Das kostet dich etwa eine Minute am Tag und eine ehrliche Rückmeldung.</p>
+
+      <ol class="schritte">
+        <li>
+          <h3>Melden</h3>
+          <p>Schick eine kurze E-Mail mit der Gmail-Adresse, mit der du Google Play auf deinem Handy nutzt. Nur diese Adresse kann in die Testliste.</p>
+        </li>
+        <li>
+          <h3>Einladung bekommen</h3>
+          <p>Du bekommst einen Link zur Testversion bei Google Play. Dort nimmst du am Test teil und installierst die App wie jede andere.</p>
+        </li>
+        <li>
+          <h3>14 Tage dabei bleiben</h3>
+          <p>Google verlangt, dass Testpersonen 14 Tage am Stück angemeldet bleiben. Schau in dieser Zeit möglichst jeden Tag kurz rein.</p>
+        </li>
+        <li>
+          <h3>Rückmeldung geben</h3>
+          <p>In der App unter Profil findest du „Rückmeldung geben“. Was gefällt dir, was stört, was fehlt? Kurz und ehrlich reicht.</p>
+        </li>
+      </ol>
+
+      <div class="raster raster-2" style="margin-bottom:1.25rem">
+        <div class="karte">
+          <h3>Das brauchst du</h3>
+          <ul class="liste-ohne" style="grid-template-columns:1fr;margin-top:.8rem">
+            <li><span>Ein Android-Handy ab Android 7</span></li>
+            <li><span>Ein Google-Konto mit Gmail-Adresse</span></li>
+            <li><span>Etwa eine Minute am Tag</span></li>
+          </ul>
+        </div>
+        <div class="karte">
+          <h3>Das interessiert uns</h3>
+          <ul class="liste-ohne" style="grid-template-columns:1fr;margin-top:.8rem">
+            <li><span>Sprechen dich die Texte an?</span></li>
+            <li><span>Kommt die Erinnerung zuverlässig?</span></li>
+            <li><span>Ist etwas unklar oder funktioniert nicht?</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="karte danke">
+        <svg class="symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S10.5 3 8 3.5 7 7 12 7zM12 7s1.5-4 4-3.5S17 7 12 7z"/></svg>
+        <div>
+          <h3>Dein Dankeschön</h3>
+          <p>Die ersten 30 Testpersonen bekommen Premium dauerhaft kostenlos, sobald es Premium gibt. Dafür erhältst du einen persönlichen Gutscheincode für Google Play. Das Dankeschön gibt es fürs Testen und deine Rückmeldung, eine Bewertung im Store brauchen wir dafür nicht.</p>
+        </div>
+        <a class="knopf knopf-gold" href="mailto:office@kraftschmied.at?subject=Testperson%20Klar%20Gedacht%20Daily&amp;body=Hallo%2C%0A%0Aich%20m%C3%B6chte%20Klar%20Gedacht%20Daily%20testen.%0A%0AGmail-Adresse%20meines%20Google-Play-Kontos%3A%0A%0AMein%20Handy%20%28Modell%29%3A%0A%0AIch%20wei%C3%9F%2C%20dass%20ich%20daf%C3%BCr%2014%20Tage%20dabei%20bleiben%20soll.%0A">Jetzt melden</a>
+      </div>
+      <p class="hinweiszeile">Hast du mehrere E-Mail-Konten am Handy? Achte beim Senden darauf, dass das richtige Konto als Absender ausgewählt ist.</p>
+    </div>
+  </section>
+
+  <section class="abschnitt" aria-labelledby="fragen">
+    <div class="rahmen" style="max-width:820px">
+      <span class="oberzeile">Fragen und Antworten</span>
+      <h2 id="fragen" style="margin-bottom:2rem">Gut zu wissen.</h2>
+
+      <details>
+        <summary>Kostet die App etwas?</summary>
+        <p>Die Grundversion mit dem täglichen Gedanken und der Erinnerung ist kostenlos. Nach dem Start gibt es zusätzlich Premium mit Extras, zum Beispiel dem vollständigen Archiv. Den Preis geben wir vorher bekannt. Für Testpersonen ist der Test kostenlos, und als Dankeschön bekommen sie Premium dauerhaft geschenkt.</p>
+      </details>
+      <details>
+        <summary>Gibt es die App auch fürs iPhone?</summary>
+        <p>Derzeit nicht. Die App gibt es nur für Android.</p>
+      </details>
+      <details>
+        <summary>Was passiert mit meiner E-Mail-Adresse?</summary>
+        <p>Wir verwenden sie nur, um dich in die Testliste bei Google Play einzutragen und dir den Gutscheincode zu schicken. Sie wird nicht weitergegeben. Auf Wunsch löschen wir sie jederzeit.</p>
+      </details>
+      <details>
+        <summary>Welche Daten sammelt die App?</summary>
+        <p>Die App braucht kein Konto und enthält keine Werbung. Favoriten und Einstellungen speichert die App auf deinem Handy, nicht auf unserem Server. Eine Rückmeldung schickst du selbst per E-Mail, wenn du möchtest.</p>
+      </details>
+      <details>
+        <summary>Kann ich den Test abbrechen?</summary>
+        <p>Ja, jederzeit. Wir freuen uns aber, wenn du die 14 Tage schaffst, weil Google diese Zeit für die Freigabe verlangt.</p>
+      </details>
+      <details>
+        <summary>Ist das eine Therapie- oder Gesundheits-App?</summary>
+        <p>Nein. Klar Gedacht Daily liefert kurze Denkanstöße für den Alltag. Sie ersetzt keine Beratung und keine Behandlung.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fuss">
+  <div class="rahmen">
+    <span>Klar Gedacht Daily · Ein Gedanke am Tag.</span>
+    <nav aria-label="Rechtliches und Kontakt">
+      <a href="https://mcdownshifter-beep.github.io/klar-gedacht-content/datenschutz.html">Datenschutz und Impressum</a>
+      <a href="https://www.instagram.com/klar.gedacht_/" rel="noopener">Instagram @klar.gedacht_</a>
+      <a href="mailto:office@kraftschmied.at">Kontakt</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
